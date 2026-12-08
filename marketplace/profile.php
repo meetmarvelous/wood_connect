@@ -181,6 +181,7 @@ include '../includes/header.php';
                 <?php endif; ?>
               </p>
               <p><strong>Location:</strong><br><?php echo htmlspecialchars($marketer['address']); ?></p>
+              <p><strong>Season of Availability:</strong><br>All year round.</p>
             </div>
           </div>
         </div>
