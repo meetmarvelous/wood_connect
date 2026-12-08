@@ -55,7 +55,7 @@ try {
                     <form action="<?php echo url('marketplace/search.php'); ?>" method="GET" class="row g-3">
                             <div class="col-md-4">
                                 <select name="species" class="form-select">
-                                    <option value="">All Species</option>
+                                    <option value="">Species</option>
                                     <?php foreach ($species_list as $species):
                                         $common_names = json_decode($species['common_names'], true);
                                         if (!empty($common_names)):
@@ -67,7 +67,7 @@ try {
                             </div>
                             <div class="col-md-3">
                                 <select name="state" class="form-select">
-                                    <option value="">All States</option>
+                                    <option value="">State</option>
                                     <?php foreach ($nigerian_states as $state => $lgas): ?>
                                         <option value="<?php echo $state; ?>"><?php echo $state; ?></option>
                                     <?php endforeach; ?>
@@ -75,7 +75,7 @@ try {
                             </div>
                             <div class="col-md-3">
                                 <select name="dimensions" class="form-select">
-                                    <option value="">All Sizes</option>
+                                    <option value="">Sizes</option>
                                     <option value="2x2">2×2 inches</option>
                                     <option value="2x3">2×3 inches</option>
                                     <option value="2x4">2×4 inches</option>

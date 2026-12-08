@@ -79,7 +79,7 @@ include '../includes/header.php';
             <div class="mb-3">
               <label class="form-label fw-semibold">State</label>
               <select name="state" class="form-select" onchange="this.form.submit()">
-                <option value="">All States</option>
+                <option value="">State</option>
                 <?php foreach ($nigerian_states as $state_option => $lgas): ?>
                   <option value="<?php echo $state_option; ?>"
                     <?php echo $state === $state_option ? 'selected' : ''; ?>>
@@ -98,7 +98,7 @@ include '../includes/header.php';
             <div class="mb-3">
               <label class="form-label fw-semibold">Timber Species</label>
               <select name="species" class="form-select" onchange="this.form.submit()">
-                <option value="">All Species</option>
+                <option value="">Species</option>
                 <?php foreach ($all_species as $spec): ?>
                   <?php
                   $common_names = json_decode($spec['common_names'], true);
@@ -115,7 +115,7 @@ include '../includes/header.php';
             <div class="mb-3">
               <label class="form-label fw-semibold">Dimensions</label>
               <select name="dimensions" class="form-select" onchange="this.form.submit()">
-                <option value="">All Sizes</option>
+                <option value="">Sizes</option>
                 <option value="2x2" <?php echo $dimensions === '2x2' ? 'selected' : ''; ?>>2×2 inches</option>
                 <option value="2x3" <?php echo $dimensions === '2x3' ? 'selected' : ''; ?>>2×3 inches</option>
                 <option value="2x4" <?php echo $dimensions === '2x4' ? 'selected' : ''; ?>>2×4 inches</option>
