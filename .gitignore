@@ -1,2 +1,10 @@
 includes/config\ aeon.php
 includes/config\ online.php
+includes/config.local.php
+fix/
+.env
+.env.*
+error_log
+dashboard/*/error_log
+*.log
+

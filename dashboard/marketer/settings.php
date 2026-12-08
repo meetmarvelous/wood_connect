@@ -155,12 +155,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && verifyCSRFToken($_POST['csrf_token'
 
                                     <div class="mb-3">
                                         <label class="form-label">Business Address *</label>
-                                        <textarea class="form-control" name="address" rows="3" required><?php echo htmlspecialchars($marketer['address']); ?></textarea>
+                                        <textarea class="form-control" name="address" rows="3" required><?php echo htmlspecialchars($marketer['address'] ?? ''); ?></textarea>
                                     </div>
 
                                     <div class="mb-3">
                                         <label class="form-label">Business Description</label>
-                                        <textarea class="form-control" name="business_description" rows="4"><?php echo htmlspecialchars($marketer['business_description']); ?></textarea>
+                                        <textarea class="form-control" name="business_description" rows="4"><?php echo htmlspecialchars($marketer['business_description'] ?? ''); ?></textarea>
                                         <div class="form-text">Describe your timber business, specialties, and experience.</div>
                                     </div>
 

@@ -188,7 +188,7 @@ include '../../includes/header.php';
                                 <div class="mb-3">
                                     <label class="form-label fw-semibold">Business Description</label>
                                     <textarea class="form-control" name="business_description" rows="4"
-                                        placeholder="Describe your timber business, specialties, and experience..."><?php echo htmlspecialchars($marketer['business_description']); ?></textarea>
+                                        placeholder="Describe your timber business, specialties, and experience..."><?php echo htmlspecialchars($marketer['business_description'] ?? ''); ?></textarea>
                                 </div>
 
                                 <div class="d-grid">

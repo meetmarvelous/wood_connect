@@ -2,7 +2,7 @@
 // Nigerian-specific validation functions
 function validateNigerianPhone($phone)
 {
-    $phone = preg_replace('/\s+/', '', $phone);
+    $phone = preg_replace('/\s+/', '', (string) ($phone ?? ''));
     return preg_match('/^(0|\\+234)[7-9][0-1]\\d{8}$/', $phone);
 }
 
@@ -115,7 +115,7 @@ function compressImage($source, $destination, $quality = 75, $maxSize = 200000)
 // Security functions
 function sanitizeInput($data)
 {
-    return htmlspecialchars(strip_tags(trim($data)), ENT_QUOTES, 'UTF-8');
+    return htmlspecialchars(strip_tags(trim((string) ($data ?? ''))), ENT_QUOTES, 'UTF-8');
 }
 
 function generateCSRFToken()

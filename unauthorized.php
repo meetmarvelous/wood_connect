@@ -32,11 +32,11 @@ $page_title = "Access Denied - WOOD CONNECT";
                         <?php endif; ?>
                         
                         <div class="d-grid gap-2 d-sm-flex justify-content-sm-center">
-                            <a href="/" class="btn btn-primary btn-lg px-4">Go Home</a>
+                            <a href="<?php echo url(''); ?>" class="btn btn-primary btn-lg px-4">Go Home</a>
                             <?php if (!$auth->isLoggedIn()): ?>
-                                <a href="/login.php" class="btn btn-outline-primary btn-lg px-4">Login</a>
+                                <a href="<?php echo url('login.php'); ?>" class="btn btn-outline-primary btn-lg px-4">Login</a>
                             <?php else: ?>
-                                <a href="/logout.php" class="btn btn-outline-secondary btn-lg px-4">Logout</a>
+                                <a href="<?php echo url('logout.php'); ?>" class="btn btn-outline-secondary btn-lg px-4">Logout</a>
                             <?php endif; ?>
                         </div>
                     </div>

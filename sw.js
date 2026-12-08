@@ -1,13 +1,14 @@
-const CACHE_NAME = 'timber-connect-v1';
+const CACHE_NAME = 'timber-connect-v2';
+const BASE_PATH = self.location.pathname.replace(/\/sw\.js$/, '');
 const urlsToCache = [
-  '/',
-  '/assets/css/style.css',
-  '/assets/js/main.js',
-  '/assets/images/hero-timber.jpg',
-  '/assets/images/species-placeholder.jpg',
-  '/assets/images/timber-placeholder.jpg',
-  '/marketplace/',
-  '/species/directory.php',
+  `${BASE_PATH}/`,
+  `${BASE_PATH}/assets/css/style.css`,
+  `${BASE_PATH}/assets/js/main.js`,
+  `${BASE_PATH}/assets/images/hero-timber.jpg`,
+  `${BASE_PATH}/assets/images/species-placeholder.jpg`,
+  `${BASE_PATH}/assets/images/timber-placeholder.jpg`,
+  `${BASE_PATH}/marketplace/`,
+  `${BASE_PATH}/species/directory.php`,
   'https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css',
   'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css',
   'https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap'

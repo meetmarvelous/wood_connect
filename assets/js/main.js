@@ -1,6 +1,17 @@
 class TimberConnect {
     constructor() {
+        this.basePath = this.detectBasePath();
         this.init();
+    }
+
+    detectBasePath() {
+        const script = document.currentScript || document.querySelector('script[src*="/assets/js/main.js"]');
+        if (!script || !script.src) return '';
+        try {
+            return new URL(script.src, window.location.origin).pathname.replace(/\/assets\/js\/main\.js.*$/, '');
+        } catch (e) {
+            return '';
+        }
     }
 
     init() {
@@ -71,7 +82,7 @@ class TimberConnect {
 
     setupServiceWorker() {
         if ('serviceWorker' in navigator) {
-            navigator.serviceWorker.register('/sw.js')
+            navigator.serviceWorker.register(`${this.basePath}/sw.js`)
                 .then(registration => {
                     console.log('SW registered: ', registration);
                 })
@@ -157,7 +168,7 @@ class TimberConnect {
         e.preventDefault();
         const formData = new FormData(e.target);
         const searchParams = new URLSearchParams(formData);
-        window.location.href = `/marketplace/search.php?${searchParams.toString()}`;
+        window.location.href = `${this.basePath}/marketplace/search.php?${searchParams.toString()}`;
     }
 
     setupLazyLoading() {
@@ -207,7 +218,7 @@ class TimberConnect {
         const mergedOptions = { ...defaultOptions, ...options };
 
         try {
-            const response = await fetch(`/api/${endpoint}`, mergedOptions);
+            const response = await fetch(`${this.basePath}/api/${endpoint}`, mergedOptions);
             
             if (!response.ok) {
                 throw new Error(`HTTP error! status: ${response.status}`);

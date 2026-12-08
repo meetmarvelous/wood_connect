@@ -2,7 +2,7 @@
 require_once 'includes/config.php';
 
 if ($auth->isLoggedIn()) {
-    header('Location: /dashboard/');
+    header('Location: ' . url('dashboard/'));
     exit;
 }
 

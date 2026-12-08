@@ -37,14 +37,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && verifyCSRFToken($_POST['csrf_token'
                 WHERE id = ? AND marketer_id = ?");
             
             $stmt->execute([
-                $_POST['species_id'],
-                standardizeDimensions($_POST['dimensions']),
-                $_POST['price_per_unit'],
-                $_POST['quantity_available'],
-                $_POST['unit_type'],
-                $_POST['quality_grade'],
-                sanitizeInput($_POST['description']),
-                $_POST['inventory_id'],
+                $_POST['species_id'] ?? '',
+                standardizeDimensions($_POST['dimensions'] ?? ''),
+                $_POST['price_per_unit'] ?? 0,
+                $_POST['quantity_available'] ?? 0,
+                $_POST['unit_type'] ?? '',
+                $_POST['quality_grade'] ?? '',
+                sanitizeInput($_POST['description'] ?? ''),
+                $_POST['inventory_id'] ?? '',
                 $marketer_id
             ]);
             

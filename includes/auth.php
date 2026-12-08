@@ -12,7 +12,7 @@ class Auth
   public function registerBuyer($data)
   {
     // Validate Nigerian phone
-    if (!validateNigerianPhone($data['phone'])) {
+    if (!validateNigerianPhone($data['phone'] ?? '')) {
       throw new Exception('Please provide a valid Nigerian phone number');
     }
 
@@ -74,7 +74,7 @@ class Auth
   public function registerMarketer($data)
   {
     // Validate Nigerian phone
-    if (!validateNigerianPhone($data['phone'])) {
+    if (!validateNigerianPhone($data['phone'] ?? '')) {
       throw new Exception('Please provide a valid Nigerian phone number');
     }
 

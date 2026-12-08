@@ -1,25 +1,33 @@
 <?php
 session_start();
 
-// Database configuration
-define('DB_HOST', 'localhost');
-define('DB_NAME', 'wood_connect');
-define('DB_USER', 'root');
-define('DB_PASS', '');
+// Database configuration (override in includes/config.local.php for live/custom environments)
+if (file_exists(__DIR__ . '/config.local.php')) {
+    require_once __DIR__ . '/config.local.php';
+}
+if (!defined('DB_HOST')) define('DB_HOST', 'localhost');
+if (!defined('DB_NAME')) define('DB_NAME', 'wood_connect');
+if (!defined('DB_USER')) define('DB_USER', 'root');
+if (!defined('DB_PASS')) define('DB_PASS', '');
 
-// SIMPLE Base URL calculation
-$protocol = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? "https" : "http";
-$host = $_SERVER['HTTP_HOST'];
+// Automatic Base URL & Base Path calculation (works in any subfolder or domain root)
+$is_https = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
+    || (!empty($_SERVER['HTTP_X_FORWARDED_PROTO']) && $_SERVER['HTTP_X_FORWARDED_PROTO'] === 'https')
+    || (isset($_SERVER['SERVER_PORT']) && (int) $_SERVER['SERVER_PORT'] === 443);
+$protocol = $is_https ? 'https' : 'http';
+$host = $_SERVER['HTTP_HOST'] ?? 'localhost';
 
-// Get the current script directory and go up to project root
-$current_dir = dirname($_SERVER['SCRIPT_NAME']);
+$project_root = str_replace('\\', '/', realpath(__DIR__ . '/..') ?: (__DIR__ . '/..'));
+$doc_root_raw = $_SERVER['DOCUMENT_ROOT'] ?? '';
+$doc_root = $doc_root_raw ? str_replace('\\', '/', realpath($doc_root_raw) ?: $doc_root_raw) : '';
+$doc_root = rtrim($doc_root, '/');
 
-// If we're in a subdirectory, extract just the project root path
-if (strpos($current_dir, '/Woodconnect') !== false) {
-    $base_path = '/Woodconnect';
-} else {
-    // For domain deployment, use empty base path
-    $base_path = '';
+$base_path = '';
+if ($doc_root !== '' && strncasecmp($project_root, $doc_root, strlen($doc_root)) === 0) {
+    $relative = substr($project_root, strlen($doc_root));
+    if ($relative === '' || $relative[0] === '/') {
+        $base_path = rtrim($relative, '/');
+    }
 }
 
 $base_url = $protocol . '://' . $host . $base_path;
